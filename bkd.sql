@@ -23,10 +23,12 @@ CREATE TABLE absensi (
 INSERT INTO absensi (user_id, tanggal, status) 
 VALUES (1, '2024-03-18', 'Hadir');   
 
+#soal nomor 1
 SELECT * 
 FROM user 
 WHERE role = 'operator'; 
 
+#soal nomor 2
 SELECT
     u.id,
     u.name,
@@ -39,6 +41,7 @@ LEFT JOIN absensi a
 GROUP BY u.id, u.name, u.role
 ORDER BY u.id ASC;
 
+#soal nomor 3
 SELECT
     u.id,
     u.name,
@@ -51,6 +54,7 @@ WHERE NOT EXISTS (
       AND a.status = 'Hadir'
 );
 
+#soal nomor 4
 SELECT
     u.id AS user_id,
     u.name,
