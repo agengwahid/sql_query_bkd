@@ -50,3 +50,15 @@ WHERE NOT EXISTS (
     WHERE a.user_id = u.id
       AND a.status = 'Hadir'
 );
+
+SELECT
+    u.id AS user_id,
+    u.name,
+    u.role,
+    COALESCE(SUM(CASE WHEN a.status = 'Hadir' THEN 1 ELSE 0 END), 0) AS jumlah_hadir,
+    COALESCE(SUM(CASE WHEN a.status = 'Izin' THEN 1 ELSE 0 END), 0) AS jumlah_izin,
+    COALESCE(SUM(CASE WHEN a.status = 'Tanpa Keterangan' THEN 1 ELSE 0 END), 0) AS jumlah_tanpa_keterangan
+FROM user u
+LEFT JOIN absensi a ON a.user_id = u.id
+GROUP BY u.id, u.name, u.role
+ORDER BY u.id ASC;
